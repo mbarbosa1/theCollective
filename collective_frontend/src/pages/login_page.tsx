@@ -7,21 +7,21 @@ import React, { useState } from "react";
 // - Replace the TODO in onSubmit with your real auth call
 
 export default function LandingLogin() {
-    const [form, setForm] = useState<{ email: string; password: string }>({
+    const [form, setForm] = useState<{ email: string; password: string }>({ // handing login input - making sure they are strings and will return NULL if not 
         email: "",
         password: "",
     });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const onChange = (
+    const onChange = ( // onChange will update the state 
         e: React.ChangeEvent<HTMLInputElement>
     ) => {
     const { name, value } = e.target;
         setForm((prev) => ({ ...prev, [name]: value }));
     };
 
-    const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => { // On submit - prevents defaults, sims login 
         e.preventDefault();
         setError(null);
 
@@ -45,7 +45,9 @@ export default function LandingLogin() {
         } finally {
             setLoading(false);
         }
-    };
+    }; // end on submit 
+
+    // ================================================
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -58,7 +60,7 @@ export default function LandingLogin() {
               className="text-xl font-semibold tracking-tight hover:opacity-80 transition-opacity"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
-              Gymini
+              The Collective
             </button>
             <div className="flex items-center gap-4">
               <a
